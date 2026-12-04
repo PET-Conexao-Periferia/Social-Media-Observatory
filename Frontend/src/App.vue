@@ -81,8 +81,7 @@ const getLegendaCompleta = (texto) => {
 
 <template>
   <nav class="w-full bg-white shadow-md px-6 py-4 flex items-center justify-between">
-    <img src="@/assets/logo-pet-horizontal.svg" alt="Logo" class="h-16 ml-8 mt-3" />
-
+    <img src="@/assets/logo-pet-horizontal.svg" alt="Logo" class="h-8 sm:h-8 md:h-10 sm:ml-2 md:ml-8" />
     <h1 class="text-xl font-bold text-center text-gray-700">
       Observatório das Mídias Sociais do Litoral Norte - PE
     </h1>
