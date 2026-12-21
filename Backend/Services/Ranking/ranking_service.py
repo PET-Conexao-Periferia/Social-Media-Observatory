@@ -151,7 +151,6 @@ def gerar_rankings(posts):
             FRONTEND_RANKING_DIR
             / f"ranking_{perfil_filename}.json"
         )
-
         ranking.to_json(
             json_path,
             orient='records',

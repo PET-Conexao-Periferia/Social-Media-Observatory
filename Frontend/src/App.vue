@@ -1,5 +1,9 @@
 <script setup>
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
+import { computed, ref, onMounted, watch, nextTick } from 'vue'
+import ClusterAnalysis from './pages/ClusterAnalysis.vue'
+import { formatLegenda, getLegendaCompleta } from './utils/legenda.js'
+
+const isClusters = window.location.pathname === '/clusters'
 
 const ranking = ref([])
 const loading = ref(true)
@@ -81,6 +85,8 @@ const rankingExibido = computed(() => {
 })
 
 onMounted(async () => {
+  if (isClusters) return
+
   try {
     const response = await fetch('/dados_ranking/ranking_posts_geral.json')
     ranking.value = await response.json()
@@ -111,41 +117,6 @@ watch(rankingExibido, async () => {
   verificarTodasLegendas()
 })
 
-const formatLegenda = (texto, limite = 150) => {
-  if (!texto) return '-'
-
-  let resultado = texto
-
-  if (resultado.includes(':')) {
-    resultado = resultado.split(':').slice(1).join(':').trim()
-  }
-
-  resultado = resultado.replace(/^[\"“]/, '')
-  resultado = resultado.replace(/[\"”](\.)?\s*$/, '$1')
-
-  resultado = resultado.replace(/\n/g, ' ')
-
-  if (resultado.length > limite) {
-    resultado = resultado.substring(0, limite) + '...'
-  }
-
-  return resultado
-}
-
-const getLegendaCompleta = (texto) => {
-  if (!texto) return '-'
-
-  let resultado = texto
-
-  if (resultado.includes(':')) {
-    resultado = resultado.split(':').slice(1).join(':').trim()
-  }
-
-  resultado = resultado.replace(/^[\"“]/, '')
-  resultado = resultado.replace(/[\"”](\.)?\s*$/, '$1')
-
-  return resultado.replace(/\n/g, ' ')
-}
 </script>
 
 <template>
@@ -156,14 +127,17 @@ const getLegendaCompleta = (texto) => {
       Observatório das Mídias Sociais do Litoral Norte - PE
     </h1>
 
-    <ul class="flex text-gray-700 font-medium sm:mr-2 md:mr-8">
+    <ul class="flex gap-4 sm:gap-6 text-gray-700 font-medium sm:mr-2 md:mr-8">
+      <li>
+        <a href="/clusters" class="hover:text-blue-600 transition">Análise de Clusters</a>
+      </li>
       <li>
         <a href="/" class="hover:text-blue-600 transition">Sobre</a>
       </li>
     </ul>
   </nav>
 
-  <div class="w-full max-w-[1600px] mx-auto mt-4 sm:mt-6 md:mt-8 px-2 sm:px-4 lg:px-6">
+  <div v-if="!isClusters" class="w-full max-w-[1600px] mx-auto mt-4 sm:mt-6 md:mt-8 px-2 sm:px-4 lg:px-6">
     <div class="bg-white rounded-xl shadow-lg p-2 sm:p-4 md:p-6">
       <h2 class="text-lg sm:text-2xl font-medium text-center text-gray-800 mb-4 sm:mb-6">
         Ranking de Engajamento
@@ -323,4 +297,5 @@ const getLegendaCompleta = (texto) => {
       </div>
     </div>
   </div>
+  <ClusterAnalysis v-else />
 </template>
